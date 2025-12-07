@@ -32,7 +32,7 @@ jobs:
         npm run build
       env:
         REACT_APP_API_URL: https://your-railway-app.railway.app/api/v1
-        PUBLIC_URL: /dirty-nairobi
+        PUBLIC_URL: /haiwork
         CI: false
 
     - name: Deploy to GitHub Pages
