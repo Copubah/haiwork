@@ -100,34 +100,39 @@ const MapComponent = ({ photos, onMarkerClick, isLoading }) => {
     photos.forEach(photo => {
       const marker = L.marker([photo.latitude, photo.longitude]);
       
-      // Create popup content
-      const popupContent = `
-        <div class="photo-popup">
-          <img 
-            src="${photo.s3_url}" 
-            alt="${photo.description}"
-            class="popup-image"
-            onerror="this.style.display='none'"
-          />
-          <div class="popup-content">
-            <p class="popup-description">${photo.description}</p>
-            <div class="popup-meta">
-              <small class="popup-date">
-                ${new Date(photo.created_at).toLocaleDateString()}
-              </small>
-              <small class="popup-coords">
-                ${photo.latitude.toFixed(4)}, ${photo.longitude.toFixed(4)}
-              </small>
-            </div>
-            <button 
-              class="popup-view-btn" 
-              onclick="window.handlePhotoClick('${photo.id}')"
-            >
-              View Details
-            </button>
-          </div>
-        </div>
-      `;
+      // Build the popup with DOM nodes so report text is always treated as text.
+      const popupContent = document.createElement('div');
+      popupContent.className = 'photo-popup';
+      const image = document.createElement('img');
+      image.src = photo.s3_url;
+      image.alt = photo.description;
+      image.className = 'popup-image';
+      image.onerror = () => { image.style.display = 'none'; };
+      popupContent.appendChild(image);
+
+      const content = document.createElement('div');
+      content.className = 'popup-content';
+      const description = document.createElement('p');
+      description.className = 'popup-description';
+      description.textContent = photo.description;
+      content.appendChild(description);
+      const meta = document.createElement('div');
+      meta.className = 'popup-meta';
+      const date = document.createElement('small');
+      date.className = 'popup-date';
+      date.textContent = new Date(photo.created_at).toLocaleDateString();
+      const coords = document.createElement('small');
+      coords.className = 'popup-coords';
+      coords.textContent = `${photo.latitude.toFixed(4)}, ${photo.longitude.toFixed(4)}`;
+      meta.append(date, coords);
+      content.appendChild(meta);
+      const details = document.createElement('button');
+      details.type = 'button';
+      details.className = 'popup-view-btn';
+      details.textContent = 'View Details';
+      details.addEventListener('click', () => onMarkerClick(photo));
+      content.appendChild(details);
+      popupContent.appendChild(content);
 
       marker.bindPopup(popupContent, {
         maxWidth: 300,
@@ -157,20 +162,6 @@ const MapComponent = ({ photos, onMarkerClick, isLoading }) => {
         }
       }
     }
-  }, [photos, onMarkerClick]);
-
-  // Global function for popup button clicks
-  useEffect(() => {
-    window.handlePhotoClick = (photoId) => {
-      const photo = photos.find(p => p.id === photoId);
-      if (photo) {
-        onMarkerClick(photo);
-      }
-    };
-
-    return () => {
-      delete window.handlePhotoClick;
-    };
   }, [photos, onMarkerClick]);
 
   return (

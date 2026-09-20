@@ -24,6 +24,14 @@ const FilterComponent = ({
     }, 300); // 300ms delay
   }, [onFilterChange]);
 
+  const applyFilter = (value) => {
+    if (debounceTimeout.current) {
+      clearTimeout(debounceTimeout.current);
+      debounceTimeout.current = null;
+    }
+    onFilterChange(value);
+  };
+
   // Handle search input change
   const handleSearchChange = (e) => {
     const value = e.target.value;
@@ -34,25 +42,18 @@ const FilterComponent = ({
   // Clear search
   const clearSearch = () => {
     setSearchTerm('');
-    onFilterChange('');
+    applyFilter('');
   };
 
   // Handle key press
   const handleKeyPress = (e) => {
     if (e.key === 'Enter') {
       e.preventDefault();
-      onFilterChange(searchTerm);
+      applyFilter(searchTerm);
     } else if (e.key === 'Escape') {
       clearSearch();
     }
   };
-
-  // Sync with external filter changes
-  useEffect(() => {
-    if (currentFilter !== searchTerm) {
-      setSearchTerm(currentFilter || '');
-    }
-  }, [currentFilter, searchTerm]);
 
   // Cleanup timeout on unmount
   useEffect(() => {
@@ -149,7 +150,7 @@ const FilterComponent = ({
                   className="suggestion-tag"
                   onClick={() => {
                     setSearchTerm(suggestion);
-                    onFilterChange(suggestion);
+                    applyFilter(suggestion);
                   }}
                 >
                   {suggestion}
