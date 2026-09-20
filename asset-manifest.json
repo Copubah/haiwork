@@ -1,13 +1,13 @@
 {
   "files": {
     "main.css": "/haiwork/static/css/main.7132a25b.css",
-    "main.js": "/haiwork/static/js/main.7f16d271.js",
+    "main.js": "/haiwork/static/js/main.afd01d60.js",
     "index.html": "/haiwork/index.html",
     "main.7132a25b.css.map": "/haiwork/static/css/main.7132a25b.css.map",
-    "main.7f16d271.js.map": "/haiwork/static/js/main.7f16d271.js.map"
+    "main.afd01d60.js.map": "/haiwork/static/js/main.afd01d60.js.map"
   },
   "entrypoints": [
     "static/css/main.7132a25b.css",
-    "static/js/main.7f16d271.js"
+    "static/js/main.afd01d60.js"
   ]
 }
